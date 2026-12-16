@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://eraclash.com/sitemap.xml

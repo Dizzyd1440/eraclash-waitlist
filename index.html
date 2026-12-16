@@ -1,306 +1,539 @@
 <!DOCTYPE html>
-
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>EraClash – The Ultimate Sports Era Simulator</title>
+  <title>EraClash — Different era. Same question.</title>
+  <meta name="description" content="Put any two NBA champions from 1960 to 2026 on the same floor. EraClash simulates the game under real era rules, then hands you the argument. Join the January 2027 beta waitlist." />
+  <link rel="canonical" href="https://eraclash.com/" />
+  <meta name="theme-color" content="#090B0E" />
+
+  <!-- Social share cards -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="EraClash" />
+  <meta property="og:title" content="EraClash — Different era. Same question." />
+  <meta property="og:description" content="Put any two NBA champions from 1960 to 2026 on the same floor. Join the beta waitlist." />
+  <meta property="og:url" content="https://eraclash.com/" />
+  <meta property="og:image" content="https://eraclash.com/assets/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="EraClash: Different era. Same question." />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="EraClash — Different era. Same question." />
+  <meta name="twitter:description" content="Put any two NBA champions from 1960 to 2026 on the same floor. Join the beta waitlist." />
+  <meta name="twitter:image" content="https://eraclash.com/assets/og-image.png" />
+
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png" />
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet" />
+
   <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    :root {
+      --obsidian: #090B0E;
+      --carbon: #1F2329;
+      --carbon-2: #14171B;
+      --gold: #E5A55B;
+      --chrome: #C5CCD3;
+      --steel: #929EAA;
+      --ember: #CC763D;
+      --danger: #DA3A2F;
+      --line: rgba(197, 204, 211, 0.12);
+      --display: 'Bebas Neue', 'Anton', 'Inter', sans-serif;
+      --body: 'Inter', system-ui, -apple-system, sans-serif;
+      --num: 'Space Grotesk', 'Inter', sans-serif;
     }
-
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
     body {
-      background-color: #0a0a0f;
-      color: #e0e0e0;
-      min-height: 100vh;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      padding: 1.5rem;
-      background-image: radial-gradient(circle at 20% 30%, rgba(210, 36, 240, 0.08), rgba(18, 18, 23, 1) 60%);
-    }
-
-    .container {
-      max-width: 780px;
-      width: 100%;
-      background: rgba(20, 20, 30, 0.75);
-      backdrop-filter: blur(10px);
-      border-radius: 32px;
-      padding: 2.5rem;
-      border: 1px solid rgba(255, 255, 255, 0.05);
-      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.8);
-      text-align: center;
-    }
-
-    .logo-wrapper {
-      margin-bottom: 1.5rem;
-    }
-
-    .logo {
-      max-width: 180px;
-      width: 100%;
-      height: auto;
-      display: block;
-      margin: 0 auto;
-      filter: drop-shadow(0 0 30px rgba(155, 0, 255, 0.4)) drop-shadow(0 0 60px rgba(0, 210, 255, 0.2));
-    }
-
-    h1 {
-      font-size: 2.8rem;
-      font-weight: 800;
-      line-height: 1.1;
-      margin-bottom: 0.75rem;
-      background: linear-gradient(to right, #d224f0, #f260d6, #00b4db, #00d2ff);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
-    }
-
-    .subhead {
-      font-size: 1.1rem;
-      color: #a0a0b0;
-      margin-bottom: 2rem;
+      background: var(--obsidian);
+      color: var(--chrome);
+      font-family: var(--body);
       line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--gold); }
+    a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visible {
+      outline: 2px solid var(--gold); outline-offset: 3px;
+    }
+    .wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+    .eyebrow {
+      font-family: var(--num); font-weight: 700; font-size: 0.78rem;
+      letter-spacing: 0.16em; text-transform: uppercase; color: var(--ember);
+    }
+    h1, h2 { font-family: var(--display); font-weight: 400; letter-spacing: 0.02em; line-height: 0.95; color: var(--chrome); }
+    h2 { font-size: clamp(2.2rem, 5vw, 3.2rem); margin: 8px 0 18px; }
+    section { padding: 88px 0; border-top: 1px solid var(--line); }
+
+    /* Header */
+    header { padding: 20px 0; }
+    header .wrap { display: flex; align-items: center; justify-content: space-between; }
+    .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--chrome); }
+    .brand img { width: 40px; height: 40px; }
+    .brand span { font-family: var(--display); font-size: 1.6rem; letter-spacing: 0.04em; }
+    .header-cta {
+      font-weight: 600; font-size: 0.9rem; color: var(--obsidian); background: var(--gold);
+      padding: 10px 16px; border-radius: 8px; text-decoration: none;
     }
 
-    .features {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 1rem;
-      margin-bottom: 2.5rem;
-      text-align: left;
+    /* Hero */
+    .hero { padding: 56px 0 96px; position: relative; overflow: hidden; }
+    .hero::before {
+      content: ""; position: absolute; inset: -20% -10% auto auto; width: 620px; height: 620px;
+      background: radial-gradient(circle, rgba(229,165,91,0.10), transparent 65%); pointer-events: none;
+    }
+    .hero-grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 56px; align-items: center; position: relative; }
+    .hero h1 { font-size: clamp(3.4rem, 8.5vw, 6.4rem); margin: 14px 0 20px; }
+    .hero h1 em { font-style: normal; color: var(--gold); display: block; }
+    .lede { font-size: 1.15rem; color: var(--steel); max-width: 34ch; margin-bottom: 28px; }
+    .hero-logo { width: 100%; height: auto; max-width: 360px; justify-self: center; filter: drop-shadow(0 20px 60px rgba(229,165,91,0.18)); }
+
+    /* Form */
+    .signup {
+      background: var(--carbon-2); border: 1px solid var(--line); border-radius: 14px; padding: 22px;
+      max-width: 520px;
+    }
+    .signup label { display: block; font-weight: 600; font-size: 0.9rem; color: var(--chrome); margin-bottom: 6px; }
+    .signup .opt { font-weight: 400; color: var(--steel); }
+    .field { margin-bottom: 14px; }
+    .signup input[type="email"], .signup input[type="text"] {
+      width: 100%; padding: 13px 14px; font: inherit; font-size: 1rem; color: #fff;
+      background: var(--obsidian); border: 1px solid rgba(197,204,211,0.22); border-radius: 8px;
+    }
+    .signup input::placeholder { color: rgba(146,158,170,0.7); }
+    .signup input:focus { border-color: var(--gold); outline: none; box-shadow: 0 0 0 3px rgba(229,165,91,0.18); }
+    .btn {
+      width: 100%; padding: 14px; border: 0; border-radius: 8px; cursor: pointer;
+      font: 700 1rem var(--body); color: var(--obsidian); background: var(--gold);
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+    .btn:hover { background: #EDB574; }
+    .btn:active { transform: translateY(1px); }
+    .btn[disabled] { opacity: 0.6; cursor: wait; }
+    .fine { font-size: 0.8rem; color: var(--steel); margin-top: 12px; }
+    .error { color: #F08A82; font-size: 0.85rem; margin-top: 6px; display: none; }
+    .error.show { display: block; }
+    .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+
+    .success { display: none; }
+    .success.show { display: block; }
+    .success h3 { font-family: var(--display); font-weight: 400; font-size: 2.2rem; color: var(--gold); line-height: 1; margin-bottom: 8px; }
+    .success p { color: var(--steel); margin-bottom: 16px; }
+    .share-row { display: flex; flex-wrap: wrap; gap: 10px; }
+    .share-row button, .share-row a {
+      flex: 1 1 140px; text-align: center; padding: 11px 12px; border-radius: 8px; cursor: pointer;
+      font: 600 0.9rem var(--body); text-decoration: none;
+      color: var(--chrome); background: var(--carbon); border: 1px solid var(--line);
     }
 
-    .feature-item {
-      background: rgba(255, 255, 255, 0.03);
-      padding: 1rem 1.2rem;
-      border-radius: 14px;
-      border-left: 4px solid #00d2ff;
-    }
+    /* Stats strip */
+    .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 64px; }
+    .stat { border-left: 2px solid var(--ember); padding: 4px 0 4px 16px; }
+    .stat b { display: block; font-family: var(--num); font-size: 2.2rem; color: var(--chrome); line-height: 1.1; }
+    .stat span { color: var(--steel); font-size: 0.9rem; }
 
-    .feature-item:nth-child(odd) {
-      border-left-color: #d224f0;
-    }
+    /* Steps */
+    .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .step { background: var(--carbon-2); border: 1px solid var(--line); border-radius: 14px; padding: 24px; }
+    .step .n { font-family: var(--num); font-weight: 700; color: var(--gold); font-size: 0.9rem; }
+    .step h3 { font-family: var(--display); font-weight: 400; font-size: 1.9rem; color: var(--chrome); margin: 6px 0 8px; }
+    .step p { color: var(--steel); }
 
-    .feature-item strong {
-      color: #ffffff;
-      display: block;
-      margin-bottom: 0.2rem;
+    /* Featured matchup */
+    .label {
+      display: inline-block; font-family: var(--num); font-weight: 700; font-size: 0.72rem; letter-spacing: 0.14em;
+      color: var(--obsidian); background: var(--chrome); padding: 4px 8px; border-radius: 4px; text-transform: uppercase;
     }
+    .matchup {
+      display: grid; grid-template-columns: 1fr auto 1fr; gap: 20px; align-items: stretch; margin: 26px 0 20px;
+    }
+    .team {
+      background: var(--carbon-2); border: 1px solid var(--line); border-radius: 14px; padding: 24px; text-align: center;
+    }
+    .team .yr { font-family: var(--num); color: var(--steel); font-size: 0.95rem; }
+    .team .nm { font-family: var(--display); font-size: 2.4rem; color: var(--chrome); line-height: 1; margin: 6px 0 14px; }
+    .team dl { display: grid; grid-template-columns: auto auto; justify-content: center; gap: 4px 14px; font-size: 0.95rem; }
+    .team dt { color: var(--steel); text-align: right; }
+    .team dd { font-family: var(--num); font-weight: 700; color: var(--chrome); text-align: left; }
+    .vs { align-self: center; font-family: var(--display); font-size: 2.6rem; color: var(--ember); }
+    .pick { display: flex; gap: 12px; flex-wrap: wrap; }
+    .pick button {
+      flex: 1 1 220px; padding: 13px; border-radius: 8px; cursor: pointer; font: 600 0.95rem var(--body);
+      color: var(--chrome); background: transparent; border: 1px solid rgba(229,165,91,0.55);
+    }
+    .pick button:hover { background: rgba(229,165,91,0.1); }
+    .note { color: var(--steel); font-size: 0.9rem; margin-top: 14px; max-width: 70ch; }
 
-    .feature-item span {
-      font-size: 0.9rem;
-      color: #8888aa;
-    }
+    /* Eras */
+    .eras { display: grid; grid-template-columns: repeat(7, 1fr); gap: 8px; }
+    .era { background: var(--carbon-2); border: 1px solid var(--line); border-top: 3px solid var(--gold); border-radius: 10px; padding: 14px 12px; }
+    .era b { display: block; font-family: var(--display); font-weight: 400; font-size: 1.3rem; color: var(--chrome); line-height: 1.05; }
+    .era span { font-family: var(--num); font-size: 0.8rem; color: var(--steel); }
 
-    .form-label {
-      font-size: 0.95rem;
-      font-weight: 600;
-      text-align: left;
-      color: #d0d0e0;
-      display: block;
-      margin-bottom: 0.5rem;
-    }
+    /* Features */
+    .features { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px 40px; list-style: none; }
+    .features li { padding: 14px 0; border-bottom: 1px solid var(--line); }
+    .features b { color: var(--chrome); display: block; }
+    .features span { color: var(--steel); }
 
-    .form-group {
-      display: flex;
-      flex-direction: column;
-      gap: 1.2rem;
-    }
+    /* FAQ */
+    details { border-bottom: 1px solid var(--line); padding: 18px 0; }
+    summary { cursor: pointer; font-weight: 600; color: var(--chrome); list-style: none; display: flex; justify-content: space-between; gap: 16px; }
+    summary::-webkit-details-marker { display: none; }
+    summary::after { content: "+"; color: var(--gold); font-family: var(--num); }
+    details[open] summary::after { content: "−"; }
+    details p { color: var(--steel); margin-top: 10px; max-width: 72ch; }
 
-    input {
-      width: 100%;
-      padding: 1rem;
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      border-radius: 12px;
-      color: #ffffff;
-      font-size: 1rem;
-      transition: all 0.2s;
-    }
+    /* Closing CTA + footer */
+    .closing { text-align: center; }
+    .closing .signup { margin: 26px auto 0; text-align: left; }
+    footer { border-top: 1px solid var(--line); padding: 40px 0 56px; font-size: 0.85rem; color: var(--steel); }
+    footer .wrap { display: flex; flex-wrap: wrap; gap: 18px 32px; justify-content: space-between; }
+    footer nav { display: flex; gap: 18px; flex-wrap: wrap; }
+    footer a { color: var(--chrome); text-decoration: none; }
+    footer a:hover { color: var(--gold); }
+    .disclaimer { max-width: 60ch; }
 
-    input:focus {
-      outline: none;
-      border-color: #00d2ff;
-      background: rgba(0, 210, 255, 0.05);
-      box-shadow: 0 0 0 3px rgba(0, 210, 255, 0.1);
+    @media (max-width: 860px) {
+      .hero-grid { grid-template-columns: 1fr; }
+      .hero-logo { order: -1; max-width: 200px; }
+      .steps, .stats { grid-template-columns: 1fr; }
+      .eras { grid-template-columns: repeat(2, 1fr); }
+      .features { grid-template-columns: 1fr; }
+      .matchup { grid-template-columns: 1fr; }
+      .vs { text-align: center; }
+      section { padding: 64px 0; }
     }
-
-    input::placeholder {
-      color: rgba(255, 255, 255, 0.3);
-    }
-
-    button {
-      background: linear-gradient(135deg, #d224f0 0%, #00d2ff 100%);
-      color: #ffffff;
-      font-weight: 700;
-      padding: 1rem;
-      border: none;
-      border-radius: 12px;
-      font-size: 1.1rem;
-      cursor: pointer;
-      transition: transform 0.2s, box-shadow 0.2s, opacity 0.2s;
-      box-shadow: 0 2px 10px rgba(210, 36, 240, 0.2);
-    }
-
-    button:hover {
-      transform: scale(1.02);
-      box-shadow: 0 8px 25px rgba(0, 210, 255, 0.3);
-    }
-
-    button:disabled {
-      opacity: 0.6;
-      cursor: not-allowed;
-      transform: none;
-    }
-
-    .disclaimer {
-      margin-top: 1.5rem;
-      font-size: 0.8rem;
-      color: #555577;
-    }
-
-    .success-msg {
-      display: none;
-      margin-top: 1rem;
-      padding: 1.5rem;
-      background: rgba(0, 210, 255, 0.08);
-      border: 1px solid rgba(0, 210, 255, 0.3);
-      border-radius: 12px;
-      color: #00d2ff;
-      font-weight: 600;
-      font-size: 1rem;
-    }
-
-    .success-msg.show {
-      display: block;
-    }
-
-    .error-msg {
-      display: none;
-      color: #ff4466;
-      font-size: 0.85rem;
-      text-align: left;
-    }
-
-    .error-msg.show {
-      display: block;
-    }
-
-    @media (max-width: 600px) {
-      .features {
-        grid-template-columns: 1fr;
-      }
-      h1 {
-        font-size: 2rem;
-      }
-    }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
   </style>
 </head>
 <body>
 
-  <div class="container">
+  <header>
+    <div class="wrap">
+      <a class="brand" href="/" aria-label="EraClash home">
+        <img src="assets/ec-hex-logo.png" alt="" width="40" height="40" />
+        <span>EraClash</span>
+      </a>
+      <a class="header-cta" href="#join">Join the waitlist</a>
+    </div>
+  </header>
 
-    <div class="logo-wrapper">
-      <img src="eraclash-logo.png" alt="EraClash Logo" class="logo" />
+  <main>
+    <!-- HERO -->
+    <div class="hero">
+      <div class="wrap hero-grid">
+        <div>
+          <p class="eyebrow">NBA champions · 1960–2026 · Beta January 2027</p>
+          <h1>Different era.<em>Same question.</em></h1>
+          <p class="lede">Put any two NBA champions on the same floor. EraClash simulates the game under real era rules, then hands you the argument.</p>
+
+          <div class="signup" id="join">
+            <form class="js-signup" action="https://formspree.io/f/mpqbyryd" method="POST" novalidate>
+              <div class="field">
+                <label for="email-top">Email</label>
+                <input id="email-top" type="email" name="email" autocomplete="email" placeholder="you@email.com" required />
+                <p class="error" role="alert">Enter a valid email address.</p>
+              </div>
+              <div class="field">
+                <label for="matchup-top">Matchup you want first <span class="opt">(optional)</span></label>
+                <input id="matchup-top" type="text" name="matchup" maxlength="120" placeholder="e.g. 1996 Bulls vs 2017 Warriors" />
+              </div>
+              <div class="hp" aria-hidden="true"><label>Leave this empty<input type="text" name="_gotcha" tabindex="-1" autocomplete="off" /></label></div>
+              <button class="btn" type="submit">Join the waitlist</button>
+              <p class="fine">Beta invites go out in waves, waitlist first. We'll only email you about EraClash; unsubscribe anytime. <a href="privacy.html">Privacy</a>.</p>
+            </form>
+            <div class="success" role="status" aria-live="polite">
+              <h3>You're on the list.</h3>
+              <p>Beta invites go out in January 2027. Pull a friend into the argument:</p>
+              <div class="share-row">
+                <button type="button" class="js-share">Share</button>
+                <button type="button" class="js-copy">Copy link</button>
+                <a class="js-x" href="#" target="_blank" rel="noopener">Post on X</a>
+              </div>
+            </div>
+          </div>
+        </div>
+        <img class="hero-logo" src="assets/ec-hex-logo.png" alt="EraClash EC hex logo" width="384" height="384" />
+      </div>
+
+      <div class="wrap stats" aria-label="EraClash at launch">
+        <div class="stat"><b>67</b><span>NBA champions, 1959–60 to 2025–26</span></div>
+        <div class="stat"><b>7</b><span>eras, each with its own rules and pace</span></div>
+        <div class="stat"><b>827</b><span>players from real title-run playoff rosters</span></div>
+      </div>
     </div>
 
-    <h1>EraClash</h1>
-    <p class="subhead">
-      The Ultimate Sports Era Simulator<br />
-      Settle debates. Jump from '92 to '24.
-    </p>
+    <!-- HOW IT WORKS -->
+    <section aria-labelledby="how">
+      <div class="wrap">
+        <p class="eyebrow">How it works</p>
+        <h2 id="how">Predict. Simulate. Debate.</h2>
+        <div class="steps">
+          <div class="step">
+            <span class="n">01</span>
+            <h3>Pick two champions</h3>
+            <p>Every team in EraClash won the title in the season named. No all-star mashups, no made-up rosters.</p>
+          </div>
+          <div class="step">
+            <span class="n">02</span>
+            <h3>Run the simulation</h3>
+            <p>Real playoff rotations, era pace and rules, and chaos factors like 1990s physicality or a blown call.</p>
+          </div>
+          <div class="step">
+            <span class="n">03</span>
+            <h3>Argue about it</h3>
+            <p>Share the result, defend your era, or hit Run It Back. A simulation is one outcome, never the final word.</p>
+          </div>
+        </div>
+      </div>
+    </section>
 
-    <div class="features">
-      <div class="feature-item">
-        <strong>⚡ Build Any Matchup</strong>
-        <span>Jordan vs LeBron. Pats vs Chiefs. Any era.</span>
+    <!-- FEATURED MATCHUP (real history) -->
+    <section aria-labelledby="closest">
+      <div class="wrap">
+        <p class="eyebrow">The closest call across five decades</p>
+        <h2 id="closest">Who wins this one?</h2>
+        <span class="label">Real history</span>
+        <div class="matchup">
+          <div class="team">
+            <div class="yr">1971–72</div>
+            <div class="nm">Los Angeles Lakers</div>
+            <dl>
+              <dt>Record</dt><dd>69–13</dd>
+              <dt>SRS</dt><dd>11.65</dd>
+              <dt>Streak</dt><dd>33 straight wins</dd>
+            </dl>
+          </div>
+          <div class="vs" aria-hidden="true">VS</div>
+          <div class="team">
+            <div class="yr">2016–17</div>
+            <div class="nm">Golden State Warriors</div>
+            <dl>
+              <dt>Record</dt><dd>67–15</dd>
+              <dt>SRS</dt><dd>11.35</dd>
+              <dt>Playoffs</dt><dd>16–1</dd>
+            </dl>
+          </div>
+        </div>
+        <div class="pick">
+          <button type="button" class="js-pick" data-pick="1972 Lakers vs 2017 Warriors: I pick the Lakers">I'm taking the '72 Lakers</button>
+          <button type="button" class="js-pick" data-pick="1972 Lakers vs 2017 Warriors: I pick the Warriors">I'm taking the '17 Warriors</button>
+        </div>
+        <p class="note">SRS (Simple Rating System) is a team's average margin of victory adjusted for schedule, measured against its own league. 45 years apart, these two dominated their leagues by almost the same amount. Pick a side, then join the waitlist to see how the simulation calls it.</p>
       </div>
-      <div class="feature-item">
-        <strong>🎮 Total Control</strong>
-        <span>Tweak rules, weather, injury status, and fatigue.</span>
+    </section>
+
+    <!-- ERAS -->
+    <section aria-labelledby="eras">
+      <div class="wrap">
+        <p class="eyebrow">Seven eras</p>
+        <h2 id="eras">Every era gets a fair fight.</h2>
+        <div class="eras">
+          <div class="era"><b>Russell</b><span>1960–69</span></div>
+          <div class="era"><b>Expansion</b><span>1970–79</span></div>
+          <div class="era"><b>Showtime</b><span>1980–88</span></div>
+          <div class="era"><b>Physical</b><span>1989–98</span></div>
+          <div class="era"><b>Grind</b><span>1999–2004</span></div>
+          <div class="era"><b>Freedom</b><span>2005–14</span></div>
+          <div class="era"><b>Pace &amp; Space</b><span>2015–26</span></div>
+        </div>
+        <p class="note">EraClash rates every champion against its own league, so the year a title was won never counts against a team. Era changes how the game is played: pace, spacing, physicality. It doesn't decide who's better.</p>
       </div>
-      <div class="feature-item">
-        <strong>🏆 Simulate Results</strong>
-        <span>Run 1000 simulations and see the stats.</span>
+    </section>
+
+    <!-- WHAT'S IN THE BETA -->
+    <section aria-labelledby="beta">
+      <div class="wrap">
+        <p class="eyebrow">In the January beta</p>
+        <h2 id="beta">Built for the argument.</h2>
+        <ul class="features">
+          <li><b>Champions only</b><span>All 67 NBA champions from 1959–60 to 2025–26, each verified to its title season.</span></li>
+          <li><b>Real rotations</b><span>Starters, sixth men and the role players who swung the title runs.</span></li>
+          <li><b>Era rules sets</b><span>Play it under 1980s physical rules, modern spacing, or a hybrid of both.</span></li>
+          <li><b>Chaos factors</b><span>Officiating swings, physicality and the Clutch Gene, shown on every result.</span></li>
+          <li><b>Run It Back</b><span>Demand a rematch. The original result stays on the record.</span></li>
+          <li><b>Full series</b><span>Best-of-seven series on paid plans.</span></li>
+        </ul>
       </div>
-      <div class="feature-item">
-        <strong>📡 Be First in Line</strong>
-        <span>Join the waitlist for early access &amp; alpha keys.</span>
+    </section>
+
+    <!-- FAQ -->
+    <section aria-labelledby="faq">
+      <div class="wrap">
+        <p class="eyebrow">Questions</p>
+        <h2 id="faq">Before you join</h2>
+        <details>
+          <summary>Are these real game results?</summary>
+          <p>No. Every result is an EraClash simulation: one plausible outcome under the conditions you chose. The rosters, records and rules are real history; the games are not.</p>
+        </details>
+        <details>
+          <summary>How does it decide who wins?</summary>
+          <p>Each champion is rated by how dominant it was against its own league, then the game is simulated with real playoff rotations and the era's pace and rules. Results vary from run to run, which is why Run It Back exists.</p>
+        </details>
+        <details>
+          <summary>Which sports are included?</summary>
+          <p>The beta is NBA champions only. We're going deep on basketball before adding anything else.</p>
+        </details>
+        <details>
+          <summary>When does the beta open?</summary>
+          <p>January 2027. Invites go out in waves, starting with the waitlist.</p>
+        </details>
+        <details>
+          <summary>Is EraClash connected to the NBA?</summary>
+          <p>No. EraClash is an independent simulation. It isn't affiliated with or endorsed by the NBA, its teams or its players.</p>
+        </details>
+        <details>
+          <summary>What happens to my email?</summary>
+          <p>We use it only to send beta invites and EraClash news. We never sell it, and you can unsubscribe anytime. See the <a href="privacy.html">privacy notice</a>.</p>
+        </details>
       </div>
+    </section>
+
+    <!-- CLOSING CTA -->
+    <section class="closing" aria-labelledby="close">
+      <div class="wrap">
+        <p class="eyebrow">You've argued about it for years</p>
+        <h2 id="close">Now simulate it.</h2>
+        <div class="signup">
+          <form class="js-signup" action="https://formspree.io/f/mpqbyryd" method="POST" novalidate>
+            <div class="field">
+              <label for="email-bottom">Email</label>
+              <input id="email-bottom" type="email" name="email" autocomplete="email" placeholder="you@email.com" required />
+              <p class="error" role="alert">Enter a valid email address.</p>
+            </div>
+            <div class="hp" aria-hidden="true"><label>Leave this empty<input type="text" name="_gotcha" tabindex="-1" autocomplete="off" /></label></div>
+            <button class="btn" type="submit">Join the waitlist</button>
+            <p class="fine">Only EraClash emails; unsubscribe anytime. <a href="privacy.html">Privacy</a>.</p>
+          </form>
+          <div class="success" role="status" aria-live="polite">
+            <h3>You're on the list.</h3>
+            <p>Beta invites go out in January 2027.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <p class="disclaimer">EraClash is an independent AI simulation. Not affiliated with or endorsed by the NBA, its teams or its players. Simulated results are hypothetical.</p>
+      <nav aria-label="Footer">
+        <a href="privacy.html">Privacy</a>
+        <a href="mailto:hello@eraclash.com">hello@eraclash.com</a>
+        <span id="social-links"></span>
+      </nav>
     </div>
-
-    <div id="form-wrap" class="form-group">
-      <div>
-        <label class="form-label" for="matchup">What matchup should we simulate on launch day?</label>
-        <input type="text" id="matchup" name="matchup" placeholder="e.g. '98 Bulls vs '17 Warriors" />
-      </div>
-      <div>
-        <label class="form-label" for="email">Enter your email for early access</label>
-        <input type="email" id="email" name="email" placeholder="you@email.com" />
-        <p class="error-msg" id="error-msg">Please enter a valid email address.</p>
-      </div>
-      <button id="submit-btn" onclick="handleSubmit()">Join the Waitlist</button>
-    </div>
-
-    <div class="success-msg" id="success-msg">
-      🔥 You're in! We'll notify you the moment EraClash drops.
-    </div>
-
-    <p class="disclaimer">⚡ No spam. Only early access &amp; exclusive sim stats.</p>
-
-  </div>
+  </footer>
 
   <script>
-    // Replace YOUR_FORM_ID with the ID from your Formspree dashboard
+    // ---------- Settings ----------
     const FORMSPREE_ID = 'mpqbyryd';
+    const SITE_URL = 'https://eraclash.com/';
+    // Add each profile URL once the account exists; empty ones are hidden.
+    const SOCIALS = {
+      YouTube: '',
+      TikTok: '',
+      Instagram: '',
+      X: '',
+      Discord: ''
+    };
 
-    async function handleSubmit() {
-      const email   = document.getElementById('email').value.trim();
-      const matchup = document.getElementById('matchup').value.trim();
-      const btn     = document.getElementById('submit-btn');
-      const errMsg  = document.getElementById('error-msg');
-
-      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-      if (!emailRegex.test(email)) {
-        errMsg.classList.add('show');
-        return;
-      }
-      errMsg.classList.remove('show');
-
-      btn.textContent = 'Submitting...';
-      btn.disabled = true;
-
-      try {
-        const response = await fetch(`https://formspree.io/f/${FORMSPREE_ID}`, {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-            'Accept': 'application/json'
-          },
-          body: JSON.stringify({ email, matchup })
-        });
-
-        if (response.ok) {
-          document.getElementById('form-wrap').style.display = 'none';
-          document.getElementById('success-msg').classList.add('show');
-        } else {
-          throw new Error('Server error');
-        }
-      } catch (err) {
-        btn.textContent = 'Something went wrong — Try Again';
-        btn.disabled = false;
-      }
+    // ---------- Campaign attribution ----------
+    // Captures ?utm_* and ?ref= from the landing URL and sends them with the signup.
+    const params = new URLSearchParams(location.search);
+    const attribution = {};
+    ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'ref'].forEach(k => {
+      const v = params.get(k);
+      if (v) attribution[k] = v.slice(0, 100);
+    });
+    try {
+      if (Object.keys(attribution).length) sessionStorage.setItem('ec_attr', JSON.stringify(attribution));
+      Object.assign(attribution, JSON.parse(sessionStorage.getItem('ec_attr') || '{}'));
+    } catch (e) { /* storage unavailable: use URL values only */ }
+    if (document.referrer && !document.referrer.startsWith(location.origin)) {
+      attribution.referrer = document.referrer.slice(0, 200);
     }
 
-    document.addEventListener('keydown', function(e) {
-      if (e.key === 'Enter') handleSubmit();
+    // ---------- Social links ----------
+    const socialSlot = document.getElementById('social-links');
+    Object.entries(SOCIALS).forEach(([name, url]) => {
+      if (!url) return;
+      const a = document.createElement('a');
+      a.href = url; a.textContent = name; a.rel = 'noopener'; a.target = '_blank';
+      socialSlot.appendChild(a);
+    });
+    socialSlot.style.display = 'contents';
+
+    // ---------- Signup forms ----------
+    const emailOk = v => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v);
+    let joined = false;
+
+    document.querySelectorAll('.js-signup').forEach(form => {
+      form.addEventListener('submit', async e => {
+        e.preventDefault();
+        const box = form.parentElement;
+        const email = form.querySelector('[name="email"]').value.trim();
+        const matchupEl = form.querySelector('[name="matchup"]');
+        const err = form.querySelector('.error');
+        const btn = form.querySelector('button[type="submit"]');
+
+        if (!emailOk(email)) { err.classList.add('show'); form.querySelector('[name="email"]').focus(); return; }
+        err.classList.remove('show');
+        if (form.querySelector('[name="_gotcha"]').value) return; // bot
+
+        btn.disabled = true; btn.textContent = 'Joining…';
+        const payload = Object.assign({
+          email,
+          matchup: matchupEl ? matchupEl.value.trim().slice(0, 120) : '',
+          form_location: form.closest('.closing') ? 'bottom' : 'hero',
+          page: location.pathname
+        }, attribution);
+
+        try {
+          const res = await fetch('https://formspree.io/f/' + FORMSPREE_ID, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+            body: JSON.stringify(payload)
+          });
+          if (!res.ok) throw new Error('Signup failed');
+          joined = true;
+          document.querySelectorAll('.js-signup').forEach(f => { f.style.display = 'none'; });
+          document.querySelectorAll('.success').forEach(s => s.classList.add('show'));
+          box.querySelector('.success').focus?.();
+        } catch (ex) {
+          btn.disabled = false; btn.textContent = 'Something went wrong. Try again';
+        }
+      });
+    });
+
+    // ---------- "Pick a side" buttons fill the matchup field ----------
+    document.querySelectorAll('.js-pick').forEach(b => {
+      b.addEventListener('click', () => {
+        const field = document.getElementById('matchup-top');
+        if (field) field.value = b.dataset.pick;
+        document.getElementById('join').scrollIntoView({ behavior: 'smooth', block: 'center' });
+        if (!joined) setTimeout(() => document.getElementById('email-top').focus({ preventScroll: true }), 400);
+      });
+    });
+
+    // ---------- Share after signup ----------
+    const shareUrl = SITE_URL + '?ref=share';
+    const shareText = "Different era. Same question. I'm on the EraClash waitlist: put any two NBA champions on the same floor.";
+    const xLink = document.querySelector('.js-x');
+    xLink.href = 'https://x.com/intent/post?text=' + encodeURIComponent(shareText) + '&url=' + encodeURIComponent(shareUrl);
+    const shareBtn = document.querySelector('.js-share');
+    if (navigator.share) {
+      shareBtn.addEventListener('click', () => navigator.share({ title: 'EraClash', text: shareText, url: shareUrl }).catch(() => {}));
+    } else {
+      shareBtn.style.display = 'none';
+    }
+    document.querySelector('.js-copy').addEventListener('click', async e => {
+      try { await navigator.clipboard.writeText(shareUrl); e.target.textContent = 'Link copied'; }
+      catch (ex) { e.target.textContent = shareUrl; }
     });
   </script>
-
 </body>
 </html>
