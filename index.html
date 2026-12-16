@@ -115,6 +115,7 @@
     .fine { font-size: 0.8rem; color: var(--steel); margin-top: 12px; }
     .error { color: #F08A82; font-size: 0.85rem; margin-top: 6px; display: none; }
     .error.show { display: block; }
+    .turnstile:not(:empty) { margin-bottom: 14px; }
     .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
 
     .success { display: none; }
@@ -231,7 +232,7 @@
           <p class="lede">Put any two NBA champions on the same floor. EraClash simulates the game under real era rules, then hands you the argument.</p>
 
           <div class="signup" id="join">
-            <form class="js-signup" action="https://formspree.io/f/mpqbyryd" method="POST" novalidate>
+            <form class="js-signup" action="#" method="POST" novalidate>
               <div class="field">
                 <label for="email-top">Email</label>
                 <input id="email-top" type="email" name="email" autocomplete="email" placeholder="you@email.com" required />
@@ -242,6 +243,7 @@
                 <input id="matchup-top" type="text" name="matchup" maxlength="120" placeholder="e.g. 1996 Bulls vs 2017 Warriors" />
               </div>
               <div class="hp" aria-hidden="true"><label>Leave this empty<input type="text" name="_gotcha" tabindex="-1" autocomplete="off" /></label></div>
+              <div class="turnstile"></div>
               <button class="btn" type="submit">Join the waitlist</button>
               <p class="fine">Beta invites go out in waves, waitlist first. We'll only email you about EraClash; unsubscribe anytime. <a href="privacy.html">Privacy</a>.</p>
             </form>
@@ -398,13 +400,14 @@
         <p class="eyebrow">You've argued about it for years</p>
         <h2 id="close">Now simulate it.</h2>
         <div class="signup">
-          <form class="js-signup" action="https://formspree.io/f/mpqbyryd" method="POST" novalidate>
+          <form class="js-signup" action="#" method="POST" novalidate>
             <div class="field">
               <label for="email-bottom">Email</label>
               <input id="email-bottom" type="email" name="email" autocomplete="email" placeholder="you@email.com" required />
               <p class="error" role="alert">Enter a valid email address.</p>
             </div>
             <div class="hp" aria-hidden="true"><label>Leave this empty<input type="text" name="_gotcha" tabindex="-1" autocomplete="off" /></label></div>
+            <div class="turnstile"></div>
             <button class="btn" type="submit">Join the waitlist</button>
             <p class="fine">Only EraClash emails; unsubscribe anytime. <a href="privacy.html">Privacy</a>.</p>
           </form>
@@ -430,7 +433,11 @@
 
   <script>
     // ---------- Settings ----------
-    const FORMSPREE_ID = 'mpqbyryd';
+    // Signups go to the join-waitlist function in the EraClash Supabase project.
+    const SIGNUP_URL = 'https://jtzcgkecwdltsbcsmyvg.supabase.co/functions/v1/join-waitlist';
+    // Cloudflare Turnstile site key (public). Leave empty to turn the check off;
+    // when set, also set TURNSTILE_SECRET_KEY on the function.
+    const TURNSTILE_SITE_KEY = '';
     const SITE_URL = 'https://eraclash.com/';
     // Add each profile URL once the account exists; empty ones are hidden.
     const SOCIALS = {
@@ -467,6 +474,21 @@
     });
     socialSlot.style.display = 'contents';
 
+    // ---------- Turnstile (optional spam check) ----------
+    const tsWidgets = new Map();
+    if (TURNSTILE_SITE_KEY) {
+      window.onTurnstileLoad = () => {
+        document.querySelectorAll('.js-signup .turnstile').forEach(el => {
+          const id = turnstile.render(el, { sitekey: TURNSTILE_SITE_KEY, theme: 'dark', appearance: 'interaction-only' });
+          tsWidgets.set(el.closest('form'), id);
+        });
+      };
+      const sc = document.createElement('script');
+      sc.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?onload=onTurnstileLoad&render=explicit';
+      sc.async = true; sc.defer = true;
+      document.head.appendChild(sc);
+    }
+
     // ---------- Signup forms ----------
     const emailOk = v => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v);
     let joined = false;
@@ -480,25 +502,36 @@
         const err = form.querySelector('.error');
         const btn = form.querySelector('button[type="submit"]');
 
-        if (!emailOk(email)) { err.classList.add('show'); form.querySelector('[name="email"]').focus(); return; }
+        if (!emailOk(email)) { err.textContent = 'Enter a valid email address.'; err.classList.add('show'); form.querySelector('[name="email"]').focus(); return; }
         err.classList.remove('show');
         if (form.querySelector('[name="_gotcha"]').value) return; // bot
+        let turnstileToken = '';
+        if (TURNSTILE_SITE_KEY) {
+          turnstileToken = (window.turnstile && tsWidgets.has(form)) ? turnstile.getResponse(tsWidgets.get(form)) : '';
+          if (!turnstileToken) { err.textContent = 'One moment: finishing the spam check. Try again in a second.'; err.classList.add('show'); return; }
+        }
 
         btn.disabled = true; btn.textContent = 'Joining…';
         const payload = Object.assign({
           email,
           matchup: matchupEl ? matchupEl.value.trim().slice(0, 120) : '',
           form_location: form.closest('.closing') ? 'bottom' : 'hero',
-          page: location.pathname
+          page: location.pathname,
+          turnstile_token: turnstileToken
         }, attribution);
 
         try {
-          const res = await fetch('https://formspree.io/f/' + FORMSPREE_ID, {
+          const res = await fetch(SIGNUP_URL, {
             method: 'POST',
-            headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+            headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify(payload)
           });
-          if (!res.ok) throw new Error('Signup failed');
+          if (!res.ok) {
+            const data = await res.json().catch(() => ({}));
+            if (res.status === 400 && data.error) { err.textContent = data.error; err.classList.add('show'); }
+            if (window.turnstile && tsWidgets.has(form)) turnstile.reset(tsWidgets.get(form));
+            throw new Error('Signup failed');
+          }
           joined = true;
           document.querySelectorAll('.js-signup').forEach(f => { f.style.display = 'none'; });
           document.querySelectorAll('.success').forEach(s => s.classList.add('show'));

@@ -12,13 +12,13 @@ The pre-launch site at **eraclash.com**, served by GitHub Pages (custom domain i
 
 ## Signups
 
-Both forms on `/` post to Formspree form `mpqbyryd` (the `FORMSPREE_ID` constant in `index.html`). Each signup sends:
+Both forms on `/` post to the `join-waitlist` edge function in the EraClash Supabase project (`SIGNUP_URL` in `index.html`; source in the app repo under `supabase/functions/join-waitlist`). Rows land in the `public.waitlist` table; `public.waitlist_by_source` counts signups per source and campaign. Each signup sends:
 
 - `email`, `matchup` (optional)
 - `form_location` (`hero` or `bottom`), `page`
 - campaign fields when present: `utm_source`, `utm_medium`, `utm_campaign`, `utm_content`, `utm_term`, `ref`, `referrer`
 
-A hidden `_gotcha` field blocks simple bots.
+A hidden `_gotcha` field blocks simple bots. For stronger protection, add a Cloudflare Turnstile site key to `TURNSTILE_SITE_KEY` in `index.html` and set `TURNSTILE_SECRET_KEY` on the function.
 
 ## Adding social profiles
 
