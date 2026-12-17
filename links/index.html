@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EraClash · Links</title>
+  <meta name="description" content="Join the EraClash beta waitlist and follow the debate across eras." />
+  <link rel="canonical" href="https://eraclash.com/links/" />
+  <meta name="theme-color" content="#090B0E" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="EraClash · Links" />
+  <meta property="og:description" content="Join the beta waitlist and follow the debate across eras." />
+  <meta property="og:url" content="https://eraclash.com/links/" />
+  <meta property="og:image" content="https://eraclash.com/assets/og-image.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://eraclash.com/assets/og-image.png" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png" />
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root { --obsidian:#090B0E; --carbon:#14171B; --gold:#E5A55B; --chrome:#C5CCD3; --steel:#929EAA; --ember:#CC763D; --line:rgba(197,204,211,0.14); }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--obsidian); color: var(--chrome); font-family: 'Inter', system-ui, sans-serif;
+      min-height: 100vh; display: flex; justify-content: center; padding: 48px 20px 40px;
+      background-image: radial-gradient(circle at 50% 0%, rgba(229,165,91,0.10), transparent 55%);
+    }
+    main { width: 100%; max-width: 440px; text-align: center; }
+    .logo { width: 112px; height: 112px; filter: drop-shadow(0 12px 40px rgba(229,165,91,0.2)); }
+    h1 { font-family: 'Bebas Neue', 'Inter', sans-serif; font-weight: 400; font-size: 2.6rem; letter-spacing: 0.03em; margin-top: 10px; line-height: 1; }
+    .tag { color: var(--steel); margin: 8px 0 28px; }
+    ul { list-style: none; display: grid; gap: 12px; }
+    a.link {
+      display: flex; align-items: center; justify-content: center; min-height: 54px; padding: 12px 16px;
+      border-radius: 12px; text-decoration: none; font-weight: 600; color: var(--chrome);
+      background: var(--carbon); border: 1px solid var(--line); transition: border-color .15s, transform .15s;
+    }
+    a.link:hover { border-color: rgba(229,165,91,0.6); }
+    a.link:active { transform: translateY(1px); }
+    a.link.primary { background: var(--gold); color: var(--obsidian); border-color: var(--gold); }
+    a.link small { display: block; font-weight: 400; font-size: 0.8rem; opacity: 0.8; }
+    a:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+    footer { margin-top: 32px; font-size: 0.78rem; color: var(--steel); line-height: 1.5; }
+    footer a { color: var(--chrome); }
+  </style>
+</head>
+<body>
+  <main>
+    <img class="logo" src="/assets/ec-hex-logo.png" alt="EraClash EC hex logo" width="112" height="112" />
+    <h1>EraClash</h1>
+    <p class="tag">Different era. Same question.</p>
+    <ul id="links"></ul>
+    <footer>
+      Independent AI simulation. Not affiliated with the NBA.<br />
+      <a href="/privacy.html">Privacy</a> · <a href="mailto:hello@eraclash.com">hello@eraclash.com</a>
+    </footer>
+  </main>
+
+  <script>
+    // Fill in each URL once the account exists. Links with an empty url are hidden.
+    // Order here is the order on the page.
+    const LINKS = [
+      { label: 'Join the beta waitlist', sub: 'Beta opens January 2027', url: '/#join', primary: true, campaign: true },
+      { label: 'Era Files newsletter', url: '' },
+      { label: 'Discord: argue with us', url: '' },
+      { label: 'YouTube', url: '' },
+      { label: 'TikTok', url: '' },
+      { label: 'Instagram', url: '' },
+      { label: 'X', url: '' },
+      { label: 'Threads', url: '' },
+      { label: 'Bluesky', url: '' },
+      { label: 'Twitch: Run It Back nights', url: '' },
+      { label: 'Podcast: EraClash Debates', url: '' }
+    ];
+
+    // Pass campaign tags through: a bio link like eraclash.com/links?utm_source=tiktok
+    // carries utm_source=tiktok onto the waitlist link, so signups show where they came from.
+    const incoming = new URLSearchParams(location.search);
+    const tags = new URLSearchParams();
+    ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'ref'].forEach(k => {
+      if (incoming.get(k)) tags.set(k, incoming.get(k));
+    });
+    if (!tags.get('utm_medium') && tags.get('utm_source')) tags.set('utm_medium', 'social');
+    if (!tags.get('utm_content')) tags.set('utm_content', 'linkpage');
+
+    const list = document.getElementById('links');
+    LINKS.filter(l => l.url).forEach(l => {
+      let href = l.url;
+      if (l.campaign) {
+        const [path, hash] = href.split('#');
+        href = path + '?' + tags.toString() + (hash ? '#' + hash : '');
+      }
+      const li = document.createElement('li');
+      const a = document.createElement('a');
+      a.className = 'link' + (l.primary ? ' primary' : '');
+      a.href = href;
+      if (/^https?:/.test(l.url)) { a.target = '_blank'; a.rel = 'noopener'; }
+      a.innerHTML = '<span>' + l.label + (l.sub ? '<small>' + l.sub + '</small>' : '') + '</span>';
+      li.appendChild(a);
+      list.appendChild(li);
+    });
+  </script>
+</body>
+</html>
