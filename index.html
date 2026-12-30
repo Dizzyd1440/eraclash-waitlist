@@ -485,7 +485,7 @@
     if (TURNSTILE_SITE_KEY) {
       window.onTurnstileLoad = () => {
         document.querySelectorAll('.js-signup .turnstile').forEach(el => {
-          const id = turnstile.render(el, { sitekey: TURNSTILE_SITE_KEY, theme: 'dark', appearance: 'interaction-only' });
+          const id = turnstile.render(el, { sitekey: TURNSTILE_SITE_KEY, action: 'waitlist', theme: 'dark', appearance: 'interaction-only' });
           tsWidgets.set(el.closest('form'), id);
         });
       };
