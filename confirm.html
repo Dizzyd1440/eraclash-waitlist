@@ -50,7 +50,7 @@
       });
       if (!res.ok) throw new Error('bad');
       document.getElementById('title').textContent = "You're confirmed";
-      document.getElementById('lead').textContent = "You're on the list. Beta invites go out in waves starting January 2027, and confirmed spots go first.";
+      document.getElementById('lead').textContent = "You're on the list. The beta opens when we have enough testers. Invites go out in waves, and confirmed spots go first.";
       btn.hidden = true; msg.textContent = '';
     } catch (e) {
       btn.disabled = false;
